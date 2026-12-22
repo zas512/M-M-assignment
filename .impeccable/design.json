@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T16:01:04.287Z",
+  "title": "Design System: Ledger Review",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Spruce",
+        "tonalRamp": [
+          "oklch(15% 0.017 162)",
+          "oklch(26% 0.036 162)",
+          "oklch(38% 0.052 162)",
+          "oklch(49% 0.065 162)",
+          "oklch(61% 0.060 162)",
+          "oklch(72% 0.048 162)",
+          "oklch(84% 0.031 162)",
+          "oklch(95% 0.016 162)"
+        ]
+      },
+      "accent-dark": {
+        "role": "primary",
+        "displayName": "Deep spruce",
+        "tonalRamp": [
+          "oklch(15% 0.013 162)",
+          "oklch(26% 0.028 162)",
+          "oklch(38% 0.041 162)",
+          "oklch(49% 0.051 162)",
+          "oklch(61% 0.046 162)",
+          "oklch(72% 0.038 162)",
+          "oklch(84% 0.024 162)",
+          "oklch(95% 0.012 162)"
+        ]
+      },
+      "desk": {
+        "role": "neutral",
+        "displayName": "Green-gray desk",
+        "tonalRamp": [
+          "oklch(15% 0.001 135)",
+          "oklch(26% 0.002 135)",
+          "oklch(38% 0.004 135)",
+          "oklch(49% 0.004 135)",
+          "oklch(61% 0.004 135)",
+          "oklch(72% 0.003 135)",
+          "oklch(84% 0.002 135)",
+          "oklch(95% 0.001 135)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm paper",
+        "tonalRamp": [
+          "oklch(15% 0.001 95)",
+          "oklch(26% 0.003 95)",
+          "oklch(38% 0.004 95)",
+          "oklch(49% 0.005 95)",
+          "oklch(61% 0.005 95)",
+          "oklch(72% 0.004 95)",
+          "oklch(84% 0.003 95)",
+          "oklch(95% 0.001 95)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15% 0.006 169)",
+          "oklch(26% 0.013 169)",
+          "oklch(38% 0.020 169)",
+          "oklch(49% 0.024 169)",
+          "oklch(61% 0.022 169)",
+          "oklch(72% 0.018 169)",
+          "oklch(84% 0.012 169)",
+          "oklch(95% 0.006 169)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted ink",
+        "tonalRamp": [
+          "oklch(15% 0.008 166)",
+          "oklch(26% 0.017 166)",
+          "oklch(38% 0.025 166)",
+          "oklch(49% 0.031 166)",
+          "oklch(61% 0.028 166)",
+          "oklch(72% 0.023 166)",
+          "oklch(84% 0.015 166)",
+          "oklch(95% 0.007 166)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "tonalRamp": [
+          "oklch(15% 0.003 145)",
+          "oklch(26% 0.007 145)",
+          "oklch(38% 0.010 145)",
+          "oklch(49% 0.012 145)",
+          "oklch(61% 0.011 145)",
+          "oklch(72% 0.009 145)",
+          "oklch(84% 0.006 145)",
+          "oklch(95% 0.003 145)"
+        ]
+      },
+      "shade": {
+        "role": "neutral",
+        "displayName": "Sage shade",
+        "tonalRamp": [
+          "oklch(15% 0.003 145)",
+          "oklch(26% 0.006 145)",
+          "oklch(38% 0.008 145)",
+          "oklch(49% 0.010 145)",
+          "oklch(61% 0.009 145)",
+          "oklch(72% 0.008 145)",
+          "oklch(84% 0.005 145)",
+          "oklch(95% 0.002 145)"
+        ]
+      },
+      "caution": {
+        "role": "semantic",
+        "displayName": "Amber status",
+        "tonalRamp": [
+          "oklch(15% 0.023 74)",
+          "oklch(26% 0.049 74)",
+          "oklch(38% 0.071 74)",
+          "oklch(49% 0.088 74)",
+          "oklch(61% 0.080 74)",
+          "oklch(72% 0.065 74)",
+          "oklch(84% 0.042 74)",
+          "oklch(95% 0.021 74)"
+        ]
+      },
+      "danger": {
+        "role": "semantic",
+        "displayName": "Red status",
+        "tonalRamp": [
+          "oklch(15% 0.032 30)",
+          "oklch(26% 0.067 30)",
+          "oklch(38% 0.098 30)",
+          "oklch(49% 0.122 30)",
+          "oklch(61% 0.111 30)",
+          "oklch(72% 0.091 30)",
+          "oklch(84% 0.059 30)",
+          "oklch(95% 0.029 30)"
+        ]
+      },
+      "on-accent": {
+        "role": "neutral",
+        "displayName": "White label",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(26% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(49% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(72% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Workspace title",
+        "purpose": "Primary workspace heading."
+      },
+      "title": {
+        "displayName": "Panel title",
+        "purpose": "Section headings on ruled paper."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Base copy and instructions."
+      },
+      "label": {
+        "displayName": "Control label",
+        "purpose": "Primary and secondary commands."
+      }
+    },
+    "motion": [
+      {
+        "name": "control-colors",
+        "value": "background-color 160ms ease, border-color 160ms ease",
+        "purpose": "Control color transitions. Disabled under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "640px"
+      },
+      {
+        "name": "stacked",
+        "value": "1020px"
+      },
+      {
+        "name": "narrow-gutters",
+        "value": "1140px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid spruce command with a darker hover state.",
+      "html": "<button class=\"ds-button-primary\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 13v8\"/><path d=\"m9 16 3-3 3 3\"/><path d=\"M5 16.75A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742\"/></svg>Upload PDFs</button>",
+      "css": ".ds-button-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; border: 1px solid; border-radius: 6px; padding: 8px 12px; font-family: var(--font-geist-sans, Geist), system-ui, sans-serif; font-size: .8125rem; font-weight: 630; line-height: 1.5; white-space: nowrap; cursor: pointer; background: var(--accent, #24553f); color: #fff; border-color: var(--accent, #24553f); transition: background-color 160ms ease, border-color 160ms ease; } .ds-button-primary:not(:disabled):hover { background: var(--accent-dark, #183c2c); border-color: var(--accent-dark, #183c2c); } .ds-button-primary:focus-visible { outline: 2px solid #397553; outline-offset: 3px; } .ds-button-primary:disabled { opacity: .58; cursor: default; } @media (prefers-reduced-motion: reduce) { .ds-button-primary { transition: none; } }"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Paper action with a visible outline.",
+      "html": "<button class=\"ds-button-secondary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 17V3\"/><path d=\"m6 11 6 6 6-6\"/><path d=\"M19 21H5\"/></svg>Use sample PDFs</button>",
+      "css": ".ds-button-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; border: 1px solid; border-radius: 6px; padding: 8px 12px; font-family: var(--font-geist-sans, Geist), system-ui, sans-serif; font-size: .8125rem; font-weight: 630; line-height: 1.5; white-space: nowrap; cursor: pointer; background: var(--paper, #fffefa); color: var(--ink, #182822); border-color: #becac0; transition: background-color 160ms ease, border-color 160ms ease; } .ds-button-secondary:not(:disabled):hover { background: #edf3ec; border-color: #8da798; } .ds-button-secondary:focus-visible { outline: 2px solid #397553; outline-offset: 3px; } .ds-button-secondary:disabled { opacity: .58; cursor: default; } @media (prefers-reduced-motion: reduce) { .ds-button-secondary { transition: none; } }"
+    },
+    {
+      "name": "Question field",
+      "kind": "input",
+      "refersTo": "question-field",
+      "description": "Resizable paper textarea with a fine border.",
+      "html": "<textarea class=\"ds-question\" aria-label=\"Question\" rows=\"3\" maxlength=\"500\" placeholder=\"Enter a question about the evidence…\"></textarea>",
+      "css": ".ds-question { display: block; width: 100%; resize: vertical; min-height: 87px; box-sizing: border-box; border: 1px solid #c1cdc2; background: var(--paper, #fffefa); color: var(--ink, #182822); caret-color: var(--accent, #24553f); border-radius: 6px; padding: 10px; font-family: var(--font-geist-sans, Geist), system-ui, sans-serif; font-size: .875rem; line-height: 1.5; transition: background-color 160ms ease, border-color 160ms ease; } .ds-question::placeholder { color: #55675d; } .ds-question:hover { border-color: #8da798; } .ds-question:focus-visible { outline: 2px solid #397553; outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-question { transition: none; } }"
+    },
+    {
+      "name": "Inspector switch",
+      "kind": "nav",
+      "description": "Pressed evidence or question view marked with an underline.",
+      "html": "<div class=\"ds-switch\" role=\"group\" aria-label=\"Review panel\"><button aria-pressed=\"true\">Evidence</button><button aria-pressed=\"false\">Questions</button></div>",
+      "css": ".ds-switch { display: flex; border-bottom: 1px solid var(--border, #d3dad3); gap: 15px; padding-inline: 3px; } .ds-switch button { padding: 6px 7px; min-height: 37px; background: transparent; color: var(--muted, #4c6258); border: 0; border-bottom: 2px solid transparent; font-family: var(--font-geist-sans, Geist), system-ui, sans-serif; font-size: .875rem; line-height: 1.5; font-weight: 620; cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease; } .ds-switch button:hover { color: var(--accent, #24553f); } .ds-switch button[aria-pressed=\"true\"] { color: var(--accent, #24553f); border-bottom-color: var(--accent, #24553f); } .ds-switch button:focus-visible { outline: 2px solid #397553; outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-switch button { transition: none; } }"
+    },
+    {
+      "name": "Gate status chips",
+      "kind": "chip",
+      "refersTo": "status-chip",
+      "description": "Text labels carry status alongside tinted fills.",
+      "html": "<span class=\"ds-tone ds-positive\">Met</span> <span class=\"ds-tone ds-caution\">Unverified</span> <span class=\"ds-tone ds-negative\">Documented mismatch</span>",
+      "css": ".ds-tone { display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 4px; background: #eef0eb; color: #46544a; font-family: var(--font-geist-sans, Geist), system-ui, sans-serif; font-size: .72rem; line-height: 1.4; font-weight: 620; } .ds-positive { background: #deece0; color: #225339; } .ds-caution { background: #f5ecd8; color: var(--caution, #704b0c); } .ds-negative { background: #f5e5e0; color: var(--danger, #8c3429); }"
+    },
+    {
+      "name": "File issue panel",
+      "kind": "card",
+      "refersTo": "paper-panel",
+      "description": "Ruled paper panel for filenames and assessment errors.",
+      "html": "<section class=\"ds-issues\"><div class=\"ds-heading\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/></svg><h2>Could not be assessed</h2><span>1 file</span></div><div class=\"ds-file\"><strong>Unreadable sample.pdf</strong><p>No readable text found. Upload a text-based PDF.</p></div></section>",
+      "css": ".ds-issues { background: var(--paper, #fffefa); color: var(--ink, #182822); border: 1px solid var(--border, #d3dad3); border-radius: 9px; font-family: var(--font-geist-sans, Geist), system-ui, sans-serif; line-height: 1.5; } .ds-heading { box-sizing: border-box; min-height: 57px; padding: 12px 17px; border-bottom: 1px solid var(--border, #d3dad3); display: flex; align-items: center; gap: 9px; } .ds-heading svg { color: var(--accent, #24553f); flex-shrink: 0; } .ds-heading h2 { margin: 0; font-size: 1rem; font-weight: 660; letter-spacing: -.018em; } .ds-heading span { margin-left: auto; color: var(--muted, #4c6258); font-size: .75rem; white-space: nowrap; } .ds-file { padding: 12px 17px; } .ds-file strong { font-size: .875rem; font-weight: 650; } .ds-file p { margin: 3px 0 0; color: var(--muted, #4c6258); font-size: .8125rem; }"
+    },
+    {
+      "name": "Résumé citation",
+      "kind": "custom",
+      "refersTo": "citation",
+      "description": "Source filename, section, and page followed by a quotation.",
+      "html": "<figure class=\"ds-citation\"><figcaption><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/></svg><span>Casey Morgan.pdf · Professional Experience · p. 1</span></figcaption><blockquote>Prepared and issued customer invoices for steel sheets and aluminum parts.</blockquote></figure>",
+      "css": ".ds-citation { border: 1px solid #dbe2d8; margin: 6px 0 0; padding: 7px 8px; background: #f7f9f4; border-radius: 4px; font-family: var(--font-geist-sans, Geist), system-ui, sans-serif; } .ds-citation figcaption { display: flex; align-items: flex-start; gap: 5px; font-size: .72rem; color: var(--muted, #4c6258); line-height: 1.4; overflow-wrap: anywhere; } .ds-citation svg { flex-shrink: 0; margin-top: 2px; } .ds-citation blockquote { margin: 5px 0 0; font-size: .79rem; color: var(--ink, #182822); line-height: 1.5; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Ruled Evidence Ledger",
+    "overview": "Warm paper panels sit on a green-gray desk. Thin rules organize dense comparisons and keep the original résumé excerpt within reach of the score it supports.",
+    "keyCharacteristics": [
+      "Flat, ruled surfaces with compact spacing.",
+      "Spruce for actions, selection, and score emphasis.",
+      "Scan-friendly numbers and text labels for gate outcomes."
+    ],
+    "rules": [
+      {
+        "name": "The Spruce Accent Rule",
+        "body": "Use spruce for interaction and key values. Keep amber and red tied to semantic status.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Numbers Rule",
+        "body": "Use tabular numerals in scoring grids, batch counts, coverage counts, and the evaluation date.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do keep rank, candidate, and total at the leading edge of the comparison.",
+      "Do pair outcome colors with readable status text."
+    ],
+    "donts": [
+      "Don't give secondary actions the solid spruce fill reserved for primary actions.",
+      "Don't add shadows to separate ruled paper panels."
+    ]
+  }
+}

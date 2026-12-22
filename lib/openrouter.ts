@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-const defaultModel = "openai/gpt-oss-20b:free";
+const defaultModel = "z-ai/glm-5.3:free";
 
 export class ModelError extends Error {
   constructor(message: string, public readonly status = 502) {
@@ -17,6 +17,7 @@ export async function askOpenRouter<Schema extends z.ZodObject>(
 ): Promise<z.infer<Schema>> {
   const token = process.env.OPENROUTER_API_KEY?.trim();
   if (!token) throw new ModelError("OpenRouter is not configured. Set OPENROUTER_API_KEY on the server.", 503);
+  const model = process.env.OPENROUTER_MODEL?.trim() || defaultModel;
 
   let response: Response;
   try {
@@ -27,7 +28,8 @@ export async function askOpenRouter<Schema extends z.ZodObject>(
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: process.env.OPENROUTER_MODEL?.trim() || defaultModel,
+        model,
+        ...(model === defaultModel ? { reasoning: { effort: "low" } } : {}),
         messages: [
           { role: "system", content: system },
           { role: "user", content: JSON.stringify(input) },

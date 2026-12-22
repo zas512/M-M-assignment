@@ -12,6 +12,8 @@ type Upload = {
   status: "queued" | "reviewing" | "reviewed" | "failed";
   review?: Review;
   error?: string;
+  retryable?: boolean;
+  sample?: boolean;
 };
 
 const samples = ["Casey Morgan.pdf", "Ari Patel.pdf", "Jordan Rivera.pdf", "Unreadable sample.pdf"];
@@ -100,13 +102,14 @@ function Answer({ group }: { group: AnswerGroup }) {
   </article>;
 }
 
-function RankRow({ review, rank, active, choose }: { review: Review; rank: number; active: boolean; choose: () => void }) {
+function RankRow({ review, rank, sample, active, choose }: { review: Review; rank: number; sample: boolean; active: boolean; choose: () => void }) {
   const { score } = review;
   return <tr className={active ? "selected-row" : undefined}>
     <td>{rank}</td>
     <th scope="row"><button className="candidate" onClick={choose} aria-pressed={active} title={review.filename}>
-      {review.name ?? review.filename}<span>View evidence <ArrowUpRight size={11} aria-hidden="true" /></span>
+      {review.name ?? review.filename}<span>{sample ? "Fictional sample · " : ""}View evidence <ArrowUpRight size={11} aria-hidden="true" /></span>
     </button></th>
+    <td className="total">{points(score.total)}</td>
     <td><strong>{points(score.ratings.invoicing.points)}</strong><small>{score.ratings.invoicing.rating}</small></td>
     <td><strong>{points(score.ratings.receivables.points)}</strong><small>{score.ratings.receivables.rating}</small></td>
     <td>{points(score.ar)}</td>
@@ -114,7 +117,6 @@ function RankRow({ review, rank, active, choose }: { review: Review; rank: numbe
     <td><Tone value={score.ratings.payables.rating} /></td>
     <td><Tone value={score.degree.status} /></td>
     <td><Tone value={score.excel.status} /></td>
-    <td className="total">{points(score.total)}</td>
   </tr>;
 }
 
@@ -124,6 +126,7 @@ export default function Home() {
   const [uploads, setUploads] = useState<Upload[]>([]);
   const [selected, setSelected] = useState("");
   const [scope, setScope] = useState<"batch" | "candidate">("batch");
+  const [inspector, setInspector] = useState<"evidence" | "questions">("questions");
   const [question, setQuestion] = useState("");
   const [asking, setAsking] = useState(false);
   const [answers, setAnswers] = useState<AnswerGroup[]>([]);
@@ -135,6 +138,8 @@ export default function Home() {
   const ranked = rankReviews(reviewed);
   const current = reviewed.find(({ id }) => id === selected);
   const failures = uploads.filter((upload) => upload.status === "failed");
+  const retryable = failures.filter((upload) => upload.retryable);
+  const sampleIds = new Set(uploads.filter((upload) => upload.sample).map((upload) => upload.id));
   const pending = uploads.length - reviewed.length - failures.length;
   const busy = Boolean(pending || loadingSamples || asking);
 
@@ -157,7 +162,10 @@ export default function Home() {
         const row = queue[next++];
         updateUpload(row.id, { status: "reviewing" });
         try {
-          if (row.file.size > 4_000_000) throw new Error("The PDF is larger than 4 MB.");
+          if (row.file.size > 4_000_000) {
+            updateUpload(row.id, { status: "failed", error: "The PDF is larger than 4 MB." });
+            continue;
+          }
           const body = new FormData();
           body.set("file", row.file);
           body.set("id", row.id);
@@ -166,28 +174,29 @@ export default function Home() {
           if (!response.ok) {
             const reason = typeof payload.error === "string" ? payload.error : "The résumé could not be reviewed.";
             if (response.status === 429 || response.status === 503) pauseReason = reason;
-            throw new Error(reason);
+            updateUpload(row.id, { status: "failed", error: reason, retryable: replyIsRetryable(response.status) });
+            continue;
           }
           updateUpload(row.id, { status: "reviewed", review: payload.review });
           setSelected((old) => old || row.id);
         } catch (error) {
-          updateUpload(row.id, { status: "failed", error: error instanceof Error ? error.message : "The review failed. Retry this file." });
+          updateUpload(row.id, { status: "failed", retryable: true, error: error instanceof Error ? error.message : "The review failed. Retry this file." });
         }
       }
     }
     try {
       await Promise.all(Array.from({ length: Math.min(3, queue.length) }, worker));
-      for (const row of queue.slice(next)) updateUpload(row.id, { status: "failed", error: "Review paused. " + pauseReason });
+      for (const row of queue.slice(next)) updateUpload(row.id, { status: "failed", retryable: true, error: "Review paused. " + pauseReason });
     } finally {
       active.current = false;
     }
   }
 
-  function addFiles(files: File[]) {
+  function addFiles(files: File[], sample = false) {
     if (!files.length) return;
     const pdfs = files.filter(({ name }) => /\.pdf$/i.test(name));
     setMessage(pdfs.length < files.length ? "Only PDF files were added to the batch." : "");
-    void processUploads(pdfs.map((file) => ({ file, id: crypto.randomUUID(), status: "queued" })));
+    void processUploads(pdfs.map((file) => ({ file, id: crypto.randomUUID(), status: "queued", sample })));
   }
 
   async function loadSample() {
@@ -199,7 +208,7 @@ export default function Home() {
         if (!response.ok) throw new Error();
         return new File([await response.blob()], name, { type: "application/pdf" });
       }));
-      addFiles(files);
+      addFiles(files, true);
     } catch {
       setMessage("The sample PDFs could not be loaded. Try again or upload your own PDFs.");
     } finally {
@@ -225,6 +234,7 @@ export default function Home() {
 
   function choose(id: string) {
     setSelected(id);
+    setInspector("evidence");
     if (window.matchMedia("(max-width: 1020px)").matches) {
       requestAnimationFrame(() => document.getElementById("candidate-evidence")?.scrollIntoView({ block: "start" }));
     }
@@ -251,7 +261,7 @@ export default function Home() {
           <input ref={input} type="file" accept=".pdf,application/pdf" multiple hidden onChange={(event) => {
             addFiles(Array.from(event.target.files ?? [])); event.target.value = "";
           }} />
-          <button className="button secondary" disabled={busy} onClick={loadSample}><ArrowDownToLine size={16} aria-hidden="true" />{loadingSamples ? "Loading…" : "Use sample PDFs"}</button>
+          <button className="button secondary" disabled={busy || sampleIds.size > 0} onClick={loadSample}><ArrowDownToLine size={16} aria-hidden="true" />{loadingSamples ? "Loading…" : "Use sample PDFs"}</button>
           <button className="button primary" disabled={busy} onClick={() => input.current?.click()}><UploadCloud size={17} aria-hidden="true" />Upload PDFs</button>
         </div>
       </section>
@@ -260,6 +270,7 @@ export default function Home() {
         <span><Files size={15} aria-hidden="true" />{uploads.length} {uploads.length === 1 ? "file" : "files"} in batch</span>
         <span><Check size={15} aria-hidden="true" />{reviewed.length} assessed</span>
         <span>{failures.length} unassessable</span>
+        {sampleIds.size > 0 && <span>{sampleIds.size} fictional samples</span>}
         {pending > 0 && <span className="in-progress">{pending} processing</span>}
         {message && <strong>{message}</strong>}
       </div>}
@@ -278,34 +289,39 @@ export default function Home() {
             </div> : <div className="table-scroll" tabIndex={0} aria-label="Scrollable candidate ranking table">
               <table>
                 <thead><tr>
-                  <th scope="col">Rank</th><th scope="col">Candidate</th><th scope="col">Materials<br />invoicing</th>
+                  <th scope="col">Rank</th><th scope="col">Candidate</th><th scope="col">Total</th><th scope="col">Materials<br />invoicing</th>
                   <th scope="col">AR follow-<br />through</th><th scope="col">AR total</th><th scope="col">Payroll</th>
-                  <th scope="col">Vendor AP</th><th scope="col">Accounting<br />degree</th><th scope="col">Advanced<br />Excel</th><th scope="col">Total</th>
+                  <th scope="col">Vendor AP<br /><small>0 points</small></th><th scope="col">Accounting<br />degree</th><th scope="col">Advanced<br />Excel</th>
                 </tr></thead>
                 {[true, false].map((meetsBoth) => {
                   const members = ranked.filter((row) => row.meetsBoth === meetsBoth);
                   return members.length ? <tbody key={String(meetsBoth)}>
                     <tr className="group-row"><th colSpan={10} scope="rowgroup">{meetsBoth ? "Both gates met" : "Other gate outcomes"}</th></tr>
-                    {members.map(({ review, rank }) => <RankRow key={review.id} review={review} rank={rank} active={selected === review.id} choose={() => choose(review.id)} />)}
+                    {members.map(({ review, rank }) => <RankRow key={review.id} review={review} rank={rank} sample={sampleIds.has(review.id)} active={selected === review.id && inspector === "evidence"} choose={() => choose(review.id)} />)}
                   </tbody> : null;
                 })}
               </table>
             </div>}
-            <div className="table-footer"><span>Both gates met first</span><span>Maximum score 100</span></div>
+            <div className="table-footer"><span>Both gates met first</span>{ranked.length > 0 && <span className="table-hint">Scroll for all criteria</span>}<span>Maximum score 100</span></div>
           </section>
 
           {failures.length > 0 && <section className="panel failures" aria-labelledby="failed-title">
             <div className="panel-heading"><FileText size={17} aria-hidden="true" /><h2 id="failed-title">Could not be assessed</h2><span className="heading-note">{failures.length} {failures.length === 1 ? "file" : "files"}</span></div>
             <ul>{failures.map((row) => <li key={row.id}>
               <div><strong>{row.file.name}</strong><p>{row.error}</p></div>
-              <button className="button secondary" disabled={busy} onClick={() => void processUploads([row], true)}>Retry</button>
+              {row.retryable && <button className="button secondary" disabled={busy} onClick={() => void processUploads([row], true)}>Retry</button>}
             </li>)}</ul>
-            {failures.length > 1 && <button className="button secondary retry-all" disabled={busy} onClick={() => void processUploads(failures, true)}>Retry all</button>}
+            {retryable.length > 1 && <button className="button secondary retry-all" disabled={busy} onClick={() => void processUploads(retryable, true)}>Retry all</button>}
           </section>}
         </div>
 
         <aside className="inspect-column" aria-label="Résumé questions and evidence">
-          <section className="panel" aria-labelledby="ask-title">
+          {current && <div className="inspector-switch" role="group" aria-label="Review panel">
+            <button type="button" aria-pressed={inspector === "evidence"} onClick={() => setInspector("evidence")}>Evidence</button>
+            <button type="button" aria-pressed={inspector === "questions"} onClick={() => setInspector("questions")}>Questions</button>
+          </div>}
+          {current && inspector === "evidence" && <Evidence key={current.id} review={current} />}
+          <section className="panel" aria-labelledby="ask-title" hidden={Boolean(current && inspector !== "questions")}>
             <div className="panel-heading"><Search size={17} aria-hidden="true" /><h2 id="ask-title">Ask about résumés</h2></div>
             <div className="question-inner">
               <div className="scope" role="group" aria-label="Question scope">
@@ -333,9 +349,12 @@ export default function Home() {
             </div>
             {answers.length > 0 && <div className="answers" aria-live="polite">{answers.map((answer, index) => <Answer key={answers.length - index} group={answer} />)}</div>}
           </section>
-          {current && <Evidence key={current.id} review={current} />}
         </aside>
       </div>
     </main>
   </>;
+}
+
+function replyIsRetryable(status: number) {
+  return status === 429 || status >= 500;
 }

@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ledger Review
 
-## Getting Started
+A single-page Next.js demo for the Excel & Cost Accountant assessment. Upload a PDF batch, examine the ranked results and their evidence, and ask questions about a candidate or the whole batch.
 
-First, run the development server:
+## Run locally
 
-```bash
+Use Node.js 24 and npm. From this directory, run:
+
+```powershell
+npm ci
+if (-not (Test-Path .env.local)) { Copy-Item .env.example .env.local }
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set `OPENROUTER_API_KEY` in `.env.local` before starting the app. Open [localhost:3000](http://localhost:3000). Keep the key on the server.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Environment variable | Purpose |
+| --- | --- |
+| `OPENROUTER_API_KEY` | Required OpenRouter API key |
+| `OPENROUTER_MODEL` | Optional structured-output model. Defaults to `z-ai/glm-5.3:free` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Use sample PDFs** runs three fictional résumés and one intentionally unreadable PDF through the upload flow. The free model is suited to that small demo. The 162-file corpus needs at least 162 model requests under the current one-request-per-file flow. Use a sufficient quota or select a compatible paid model for a full run. Provider routing requires structured output and excludes providers that collect request data. Endpoint availability may vary by model and account. [Free model limits](https://openrouter.ai/collections/free-models) · [OpenRouter provider routing](https://openrouter.ai/docs/guides/routing/provider-selection)
 
-## Learn More
+## How it works
 
-To learn more about Next.js, take a look at the following resources:
+- The review route extracts page text, requests structured facts from OpenRouter, and checks evidence against the cited PDF pages.
+- TypeScript computes tenure, ratings, points, gates, and ranks. Scoring uses documented duties and credentials. A failed or partially readable file is listed separately without a score.
+- Candidate and general batch Q&A show verified source excerpts. The 12-month materials invoicing question uses the scored evidence in code. Batch results show complete and unassessable counts.
+- The browser tab holds the batch. Refreshing clears it. Only the four fictional demo PDFs are packaged with the app.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Verify and deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```powershell
+npm run lint
+npm test
+npm run build
+```
 
-## Deploy on Vercel
+Import this app directory as a Next.js project in Vercel. Set the same environment variables in the project's settings and deploy. Keep the assessment's original PDFs outside the repository.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[Architecture and checklist](ARCHITECTURE.md) · [Recording walkthrough and bias notes](DEMO.md)

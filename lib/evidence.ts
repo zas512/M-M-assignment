@@ -75,10 +75,7 @@ export function verifySource(pages: string[], source: Source): Source | null {
   // A section name is accepted only if it appears as its own line before the quote.
   const quote = normalizeText(source.quote);
   const location = normalizeText(page).indexOf(quote);
-  const precedingLines = page.split(/\r?\n/).filter((line, _, lines) => {
-    // Line positions are measured below in the same whitespace-normalized text as the quote.
-    return Boolean(line.trim()) && lines.length > 0;
-  });
+  const precedingLines = page.split(/\r?\n/).filter((line) => line.trim());
   let position = 0;
   let section: string | null = null;
   for (const line of precedingLines) {

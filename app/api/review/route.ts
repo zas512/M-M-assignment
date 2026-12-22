@@ -19,7 +19,7 @@ const extractInstructions = [
 ].join("\n");
 
 async function readPages(file: File) {
-  const pdf = await getDocumentProxy(new Uint8Array(await file.arrayBuffer()), { stopAtErrors: false, isEvalSupported: false });
+  const pdf = await getDocumentProxy(new Uint8Array(await file.arrayBuffer()), { stopAtErrors: false });
   try {
     if (pdf.numPages > 60) throw new ModelError("This demo supports PDFs with up to 60 pages.", 422);
     const pages: string[] = [];
@@ -32,7 +32,7 @@ async function readPages(file: File) {
     }
     return pages;
   } finally {
-    await pdf.destroy();
+    await pdf.cleanup();
   }
 }
 
@@ -78,7 +78,7 @@ export async function POST(request: Request) {
     });
     const { extraction, warnings } = validateExtraction(extracted, pages);
     if (warnings.length) {
-      return Response.json({ error: "Some extracted facts did not match the PDF. Retry to review this file." }, { status: 422 });
+      return Response.json({ error: "Some extracted facts did not match the PDF. Retry to review this file." }, { status: 502 });
     }
     const review: Review = {
       id, filename: file.name, pages, name: extraction.name?.value ?? null, warnings,
